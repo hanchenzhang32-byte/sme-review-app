@@ -1,8 +1,8 @@
-import type { PGlite } from "@electric-sql/pglite";
+import type { Queryable } from "./db";
 
 /** Insert rows in batches with parameters (never by pasting values into the SQL text). */
 export async function insertRows(
-  db: PGlite,
+  db: Queryable,
   table: string,
   columns: string[],
   rows: Record<string, string | null>[],

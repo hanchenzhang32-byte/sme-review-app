@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { isDemo } from "@/lib/demo";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -19,6 +20,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Link href="/companies">Companies</Link>
           </nav>
         </header>
+        {isDemo() && (
+          <div className="demo">
+            Demo site: anyone can try the review form, so decisions here are cleared once a day.
+          </div>
+        )}
         <main>{children}</main>
       </body>
     </html>

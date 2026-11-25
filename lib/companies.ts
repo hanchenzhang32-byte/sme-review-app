@@ -1,4 +1,4 @@
-import type { PGlite } from "@electric-sql/pglite";
+import type { Queryable } from "./db";
 
 export type CompanyListRow = {
   filing_id: number;
@@ -39,7 +39,7 @@ export function likePattern(q: string): string {
 }
 
 export async function searchCompanies(
-  db: PGlite,
+  db: Queryable,
   q: string,
   highRiskOnly: boolean,
   limit = 50,
@@ -59,7 +59,7 @@ export async function searchCompanies(
 }
 
 /** Latest filing for a company number, or null. */
-export async function getCompany(db: PGlite, companyNumber: string): Promise<Company | null> {
+export async function getCompany(db: Queryable, companyNumber: string): Promise<Company | null> {
   const { rows } = await db.query<Company>(
     `SELECT filing_id, company_number, name, sector, account_category, risk_score, risk_percentile,
             incorporation_date::text AS incorporation_date, period_end::text AS period_end,
@@ -75,7 +75,7 @@ export async function getCompany(db: PGlite, companyNumber: string): Promise<Com
   return rows[0] ?? null;
 }
 
-export async function getIssues(db: PGlite, filingId: number): Promise<Issue[]> {
+export async function getIssues(db: Queryable, filingId: number): Promise<Issue[]> {
   const { rows } = await db.query<Issue>(
     `SELECT check_name, detail FROM data_issues WHERE filing_id = $1 ORDER BY check_name`,
     [filingId],
@@ -83,7 +83,7 @@ export async function getIssues(db: PGlite, filingId: number): Promise<Issue[]> 
   return rows;
 }
 
-export async function getSummary(db: PGlite) {
+export async function getSummary(db: Queryable) {
   const { rows } = await db.query<{
     companies: number;
     high_risk: number;

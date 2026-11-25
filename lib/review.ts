@@ -1,4 +1,4 @@
-import type { PGlite } from "@electric-sql/pglite";
+import type { Db, Queryable } from "./db";
 import { isItem } from "./items";
 
 export type ReviewInput = { itemId: number; label: string; reviewer: string; note: string | null };
@@ -58,14 +58,14 @@ export type ReviewRecord = {
 };
 
 /** Open items first, then the ones that cover the most figures. */
-export async function getQueue(db: PGlite): Promise<ReviewItem[]> {
+export async function getQueue(db: Queryable): Promise<ReviewItem[]> {
   const { rows } = await db.query<ReviewItem>(
     `SELECT * FROM review_items ORDER BY (status = 'open') DESC, facts DESC, item_id`,
   );
   return rows;
 }
 
-export async function getLog(db: PGlite, limit = 200): Promise<ReviewRecord[]> {
+export async function getLog(db: Queryable, limit = 200): Promise<ReviewRecord[]> {
   const { rows } = await db.query<ReviewRecord>(
     `SELECT r.review_id, r.item_id, i.tag, i.dimensions, r.decision, r.old_label, r.new_label,
             r.reviewer, r.note, to_char(r.created_at, 'YYYY-MM-DD HH24:MI') AS created_at
@@ -81,7 +81,7 @@ export async function getLog(db: PGlite, limit = 200): Promise<ReviewRecord[]> {
  * Save a decision. The item and the audit log change together in one transaction, and the old
  * label is read inside it, so two people reviewing the same item cannot lose each other's change.
  */
-export async function applyReview(db: PGlite, input: ReviewInput) {
+export async function applyReview(db: Db, input: ReviewInput) {
   return db.transaction(async (tx) => {
     const found = await tx.query<{ llm_label: string; final_label: string | null }>(
       `SELECT llm_label, final_label FROM review_items WHERE item_id = $1 FOR UPDATE`,

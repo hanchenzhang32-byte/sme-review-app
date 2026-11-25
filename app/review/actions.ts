@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { getDb } from "@/lib/db";
+import { DEMO_DAILY_LIMIT, isDemo, reviewsInLastDay } from "@/lib/demo";
 import { applyReview, validateReview } from "@/lib/review";
 
 export type ReviewState = { ok: boolean; message?: string; errors: Record<string, string> };
@@ -16,7 +17,11 @@ export async function reviewMapping(_prev: ReviewState, formData: FormData): Pro
   if (!checked.ok) return { ok: false, errors: checked.errors };
 
   try {
-    const saved = await applyReview(await getDb(), checked.value);
+    const db = await getDb();
+    if (isDemo() && (await reviewsInLastDay(db)) >= DEMO_DAILY_LIMIT) {
+      return { ok: false, errors: { form: "The demo has had a lot of reviews today. Please try again tomorrow." } };
+    }
+    const saved = await applyReview(db, checked.value);
     revalidatePath("/review");
     revalidatePath("/review/log");
     revalidatePath("/");

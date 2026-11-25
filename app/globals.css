@@ -50,3 +50,5 @@ button:disabled { opacity: 0.6; cursor: wait; }
 .ok { color: #1a7f37; font-size: 0.85rem; }
 .muted { color: var(--muted); }
 td.date { white-space: nowrap; }
+
+.demo { background: #fff7e0; border-bottom: 1px solid #f0d890; color: #6b5300; font-size: 14px; padding: 8px 24px; text-align: center; }

@@ -1,0 +1,4 @@
+{
+  "buildCommand": "npm run db:setup && npm run build",
+  "crons": [{ "path": "/api/reset-demo", "schedule": "0 4 * * *" }]
+}
