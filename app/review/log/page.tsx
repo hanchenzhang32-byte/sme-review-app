@@ -1,4 +1,5 @@
 import { getDb } from "@/lib/db";
+import { isDemo } from "@/lib/demo";
 import { ITEMS } from "@/lib/items";
 import { getLog } from "@/lib/review";
 
@@ -9,7 +10,10 @@ export default async function LogPage() {
   return (
     <>
       <h1>Audit log</h1>
-      <p className="lead">Every review decision, newest first. Rows are only ever added, never changed.</p>
+      <p className="lead">
+        Every review decision, newest first. The app only ever adds rows here, never edits them
+        {isDemo() ? "; on this public demo the whole log is cleared once a day." : "."}
+      </p>
       {log.length === 0 ? (
         <p className="muted">No decisions yet.</p>
       ) : (

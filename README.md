@@ -1,5 +1,7 @@
 # SME Review
 
+**Live demo: [sme-review-app.vercel.app](https://sme-review-app.vercel.app)**
+
 A small web app for credit analysts, built on the data from my [UK SME Financial Health](https://github.com/hanchenzhang32-byte/uk-sme-financial-health) project.
 
 That project maps messy company accounts to 13 standard balance sheet items, mostly with SQL rules, and tests an LLM on the same job. The LLM got 92 of 98 common tags right, but it was confident on some of its mistakes, so its answers need a person to check them. The project also has a model that predicts which companies will fall into negative net assets. This app is where a person would do that checking and see the warnings:
