@@ -1,5 +1,7 @@
 # SME Review
 
+[![CI](https://github.com/hanchenzhang32-byte/sme-review-app/actions/workflows/ci.yml/badge.svg)](https://github.com/hanchenzhang32-byte/sme-review-app/actions/workflows/ci.yml)
+
 **Live demo: [sme-review-app.vercel.app](https://sme-review-app.vercel.app)**
 
 A small web app for credit analysts, built on the data from my [UK SME Financial Health](https://github.com/hanchenzhang32-byte/uk-sme-financial-health) project.
